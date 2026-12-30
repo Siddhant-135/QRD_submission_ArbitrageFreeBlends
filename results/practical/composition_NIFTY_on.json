@@ -1,0 +1,10 @@
+{
+ "symbol": "NIFTY",
+ "lam_diversity": 0.05,
+ "train_smiles": 6869,
+ "last_date": "2025-06-30",
+ "picks": {
+  "rsqrt(expo) + sqrt(square)": 3,
+  "sqrt(square) + tanh(lin)": 3
+ }
+}

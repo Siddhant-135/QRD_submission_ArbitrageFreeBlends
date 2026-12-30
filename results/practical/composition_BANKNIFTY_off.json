@@ -1,0 +1,10 @@
+{
+ "symbol": "BANKNIFTY",
+ "lam_diversity": 0.0,
+ "train_smiles": 4428,
+ "last_date": "2025-06-30",
+ "picks": {
+  "sqrt(square) + sqrt(square)": 5,
+  "sqrt(square) + tanh(lin)": 1
+ }
+}
