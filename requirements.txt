@@ -1,0 +1,8 @@
+numpy
+scipy
+pandas
+pyarrow
+sympy
+torch
+matplotlib
+py_lets_be_rational
