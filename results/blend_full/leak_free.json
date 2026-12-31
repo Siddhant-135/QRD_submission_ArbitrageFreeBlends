@@ -1,0 +1,66 @@
+{
+ "NIFTY": {
+  "interp": {
+   "n": 2080,
+   "svi_af": 0.908,
+   "blend": 0.669,
+   "spline": 0.918,
+   "blend_beats_svi": 0.683
+  },
+  "wing": {
+   "n": 2128,
+   "svi_af": 6.733,
+   "blend": 5.522,
+   "spline": 7.31,
+   "blend_beats_svi": 0.592
+  }
+ },
+ "BANKNIFTY": {
+  "interp": {
+   "n": 709,
+   "svi_af": 0.752,
+   "blend": 0.676,
+   "spline": 0.828,
+   "blend_beats_svi": 0.63
+  },
+  "wing": {
+   "n": 743,
+   "svi_af": 7.954,
+   "blend": 7.592,
+   "spline": 8.921,
+   "blend_beats_svi": 0.501
+  }
+ },
+ "FINNIFTY": {
+  "interp": {
+   "n": 235,
+   "svi_af": 1.212,
+   "blend": 1.136,
+   "spline": 1.295,
+   "blend_beats_svi": 0.583
+  },
+  "wing": {
+   "n": 236,
+   "svi_af": 14.675,
+   "blend": 11.579,
+   "spline": 13.505,
+   "blend_beats_svi": 0.589
+  }
+ },
+ "MIDCPNIFTY": {
+  "interp": {
+   "n": 313,
+   "svi_af": 0.887,
+   "blend": 0.851,
+   "spline": 0.873,
+   "blend_beats_svi": 0.569
+  },
+  "wing": {
+   "n": 321,
+   "svi_af": 11.337,
+   "blend": 10.713,
+   "spline": 11.867,
+   "blend_beats_svi": 0.52
+  }
+ }
+}

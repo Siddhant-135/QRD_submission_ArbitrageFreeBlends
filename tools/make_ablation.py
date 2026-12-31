@@ -3,8 +3,8 @@
 Blend: results/blend_full/summary.json. One SSVI slice: results/blend_full/ablation.json.
 Variance averaged, and SVI slices in place of SSVI: results/blend_full/other_blends.json
 (written by scripts/experiments/other_blends.py).
-Distillation (Table 4): results/distill/summary_val_*.json and summary_spline_val_*.json
-(Indian indices, validation split), summary_spy_SPY.json and summary_spline_spy_SPY.json (SPY 2022).
+Distillation (Table 4): results/distill/summary_test_*.json and summary_spline_test_*.json
+(Indian indices, 2026), summary_spy_SPY.json and summary_spline_spy_SPY.json (SPY 2022).
 """
 import json
 from pathlib import Path
@@ -55,12 +55,11 @@ print("Variance averaged: share with butterfly arbitrage:",
       ", ".join("%s %.1f%%" % (s, B[s]["ssvi_var"]["arbitrage_pct"]) for s in ALL))
 
 
-# Table 4: distillation. Indian indices on the validation split (July to December 2025), SPY in 2022.
+# Table 4: distillation. Indian indices on the 2026 test smiles, SPY in 2022.
 DS, DP = {}, {}
-for f in ("summary_val_NIFTY_BANKNIFTY.json", "summary_val_FINNIFTY.json", "summary_val_MIDCPNIFTY.json", "summary_spy_SPY.json"):
+for f in ("summary_test_NIFTY_BANKNIFTY_FINNIFTY_MIDCPNIFTY.json", "summary_spy_SPY.json"):
     DS.update(json.loads((ROOT / "results/distill" / f).read_text()))
-for f in ("summary_spline_val_NIFTY_BANKNIFTY.json", "summary_spline_val_FINNIFTY.json",
-          "summary_spline_val_MIDCPNIFTY.json", "summary_spline_spy_SPY.json"):
+for f in ("summary_spline_test_NIFTY_BANKNIFTY_FINNIFTY_MIDCPNIFTY.json", "summary_spline_spy_SPY.json"):
     DP.update(json.loads((ROOT / "results/distill" / f).read_text()))
 FIVE = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "SPY")
 
@@ -78,7 +77,7 @@ for side, title in (("interp", "Inside the quotes"), ("wing", "Wings")):
         drows.append(distill_row(name, side, key, data))
 dtex = r"""\begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Distilling the blend: median held-out error (\%), on the validation split (July to December 2025) for the Indian indices and on SPY in 2022. Distilled: fitted only to the blend on a strike grid.}
+\caption{Distilling the blend: median held-out error (\%), on 2026 (SPY: 2022). Distilled: fitted only to the blend on a strike grid.}
 \label{tab:distill}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr}
 \toprule
