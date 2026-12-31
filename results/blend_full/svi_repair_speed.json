@@ -1,0 +1,142 @@
+{
+ "NIFTY": {
+  "svi1_repaired": {
+   "ms": 12.8,
+   "refit_pct": 41.8,
+   "stage1_pct": 40.88,
+   "stage2_pct": 0.61,
+   "stage3_pct": 0.33,
+   "failed_pct": 0.0,
+   "interp": 0.723,
+   "wing": 6.541
+  },
+  "svi3_repaired": {
+   "ms": 26.8,
+   "refit_pct": 45.9,
+   "stage1_pct": 44.88,
+   "stage2_pct": 0.7,
+   "stage3_pct": 0.33,
+   "failed_pct": 0.0,
+   "interp": 0.722,
+   "wing": 6.458
+  },
+  "lite": {
+   "ms": 36.7
+  },
+  "blend": {
+   "ms": 98.4
+  }
+ },
+ "BANKNIFTY": {
+  "svi1_repaired": {
+   "ms": 13.5,
+   "refit_pct": 35.5,
+   "stage1_pct": 32.97,
+   "stage2_pct": 1.35,
+   "stage3_pct": 1.21,
+   "failed_pct": 0.0,
+   "interp": 0.528,
+   "wing": 7.406
+  },
+  "svi3_repaired": {
+   "ms": 25.7,
+   "refit_pct": 38.0,
+   "stage1_pct": 35.13,
+   "stage2_pct": 1.48,
+   "stage3_pct": 1.35,
+   "failed_pct": 0.0,
+   "interp": 0.523,
+   "wing": 7.411
+  },
+  "lite": {
+   "ms": 40.4
+  },
+  "blend": {
+   "ms": 107.0
+  }
+ },
+ "FINNIFTY": {
+  "svi1_repaired": {
+   "ms": 10.4,
+   "refit_pct": 30.5,
+   "stage1_pct": 30.08,
+   "stage2_pct": 0.42,
+   "stage3_pct": 0.0,
+   "failed_pct": 0.0,
+   "interp": 0.812,
+   "wing": 13.604
+  },
+  "svi3_repaired": {
+   "ms": 21.0,
+   "refit_pct": 32.2,
+   "stage1_pct": 31.78,
+   "stage2_pct": 0.42,
+   "stage3_pct": 0.0,
+   "failed_pct": 0.0,
+   "interp": 0.813,
+   "wing": 13.811
+  },
+  "lite": {
+   "ms": 38.7
+  },
+  "blend": {
+   "ms": 103.3
+  }
+ },
+ "MIDCPNIFTY": {
+  "svi1_repaired": {
+   "ms": 14.6,
+   "refit_pct": 37.4,
+   "stage1_pct": 28.66,
+   "stage2_pct": 6.85,
+   "stage3_pct": 1.87,
+   "failed_pct": 0.0,
+   "interp": 0.565,
+   "wing": 11.037
+  },
+  "svi3_repaired": {
+   "ms": 29.3,
+   "refit_pct": 42.1,
+   "stage1_pct": 31.46,
+   "stage2_pct": 8.72,
+   "stage3_pct": 1.87,
+   "failed_pct": 0.0,
+   "interp": 0.568,
+   "wing": 11.037
+  },
+  "lite": {
+   "ms": 40.7
+  },
+  "blend": {
+   "ms": 108.8
+  }
+ },
+ "SPY": {
+  "svi1_repaired": {
+   "ms": 25.7,
+   "refit_pct": 57.4,
+   "stage1_pct": 34.08,
+   "stage2_pct": 8.47,
+   "stage3_pct": 14.89,
+   "failed_pct": 0.0,
+   "interp": 0.82,
+   "wing": 9.674
+  },
+  "svi3_repaired": {
+   "ms": 38.3,
+   "refit_pct": 59.2,
+   "stage1_pct": 35.59,
+   "stage2_pct": 8.06,
+   "stage3_pct": 15.57,
+   "failed_pct": 0.0,
+   "interp": 0.819,
+   "wing": 9.752
+  },
+  "lite": {
+   "ms": 40.3
+  },
+  "blend": {
+   "ms": 106.4
+  }
+ }
+}
