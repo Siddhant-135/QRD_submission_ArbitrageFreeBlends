@@ -1,0 +1,78 @@
+{
+ "derivative_error": 3.860817640106032e-08,
+ "NIFTY": {
+  "svi": {
+   "ms": 12.5
+  },
+  "lite": {
+   "ms": 14.8,
+   "interp": 0.467,
+   "wing": 5.563
+  },
+  "blend": {
+   "ms": 39.9,
+   "interp": 0.449,
+   "wing": 5.123
+  }
+ },
+ "BANKNIFTY": {
+  "svi": {
+   "ms": 13.1
+  },
+  "lite": {
+   "ms": 17.5,
+   "interp": 0.416,
+   "wing": 7.09
+  },
+  "blend": {
+   "ms": 46.3,
+   "interp": 0.408,
+   "wing": 6.979
+  }
+ },
+ "FINNIFTY": {
+  "svi": {
+   "ms": 10.3
+  },
+  "lite": {
+   "ms": 16.5,
+   "interp": 0.701,
+   "wing": 11.491
+  },
+  "blend": {
+   "ms": 44.2,
+   "interp": 0.7,
+   "wing": 11.64
+  }
+ },
+ "MIDCPNIFTY": {
+  "svi": {
+   "ms": 15.3
+  },
+  "lite": {
+   "ms": 18.2,
+   "interp": 0.486,
+   "wing": 9.518
+  },
+  "blend": {
+   "ms": 47.0,
+   "interp": 0.485,
+   "wing": 9.575
+  }
+ },
+ "SPY": {
+  "svi": {
+   "ms": 25.9
+  },
+  "lite": {
+   "ms": 16.9,
+   "interp": 0.408,
+   "wing": 5.645
+  },
+  "blend": {
+   "ms": 44.6,
+   "interp": 0.402,
+   "wing": 5.731
+  }
+ }
+}
