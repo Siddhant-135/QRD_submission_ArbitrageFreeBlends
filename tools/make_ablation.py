@@ -3,8 +3,8 @@
 Blend: results/blend_full/summary.json. One SSVI slice: results/blend_full/ablation.json.
 Variance averaged, and SVI slices in place of SSVI: results/blend_full/other_blends.json
 (written by scripts/experiments/other_blends.py).
-Distillation (Table 4): results/distill/summary_val_NIFTY_BANKNIFTY.json and
-results/distill/summary_spline_val_NIFTY_BANKNIFTY.json.
+Distillation (Table 4): results/distill/summary_val_*.json and summary_spline_val_*.json
+(Indian indices, validation split), summary_spy_SPY.json and summary_spline_spy_SPY.json (SPY 2022).
 """
 import json
 from pathlib import Path
@@ -34,15 +34,15 @@ assert all(B[s]["ssvi_var"]["arbitrage_pct"] == 0 for s in ALL)
 share = [B[s]["svi_svi"]["arbitrage_pct"] for s in ALL]
 
 tex = r"""\begin{table*}[t]
-\centering\small\setlength{\tabcolsep}{9pt}
+\centering\small\setlength{\tabcolsep}{4pt}
 \caption{What each piece of the blend contributes: median held-out error (\%%). ``Free'' means free of butterfly arbitrage for every parameter value.}
 \label{tab:ablation}
-\begin{tabular}{llrrrrr}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr}
 \toprule
 Variant & Free & NIFTY & BANKNIFTY & FINNIFTY & MIDCPNIFTY & SPY\\
 %s
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 """ % ("\n".join(rows))
 OUT.mkdir(parents=True, exist_ok=True)
@@ -55,38 +55,41 @@ print("Variance averaged: share with butterfly arbitrage:",
       ", ".join("%s %.1f%%" % (s, B[s]["ssvi_var"]["arbitrage_pct"]) for s in ALL))
 
 
-# Table 4: distillation on the validation split.
-DS = json.loads((ROOT / "results/distill/summary_val_NIFTY_BANKNIFTY.json").read_text())
-DP = json.loads((ROOT / "results/distill/summary_spline_val_NIFTY_BANKNIFTY.json").read_text())
+# Table 4: distillation. Indian indices on the validation split (July to December 2025), SPY in 2022.
+DS, DP = {}, {}
+for f in ("summary_val_NIFTY_BANKNIFTY.json", "summary_val_FINNIFTY.json", "summary_val_MIDCPNIFTY.json", "summary_spy_SPY.json"):
+    DS.update(json.loads((ROOT / "results/distill" / f).read_text()))
+for f in ("summary_spline_val_NIFTY_BANKNIFTY.json", "summary_spline_val_FINNIFTY.json",
+          "summary_spline_val_MIDCPNIFTY.json", "summary_spline_spy_SPY.json"):
+    DP.update(json.loads((ROOT / "results/distill" / f).read_text()))
+FIVE = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "SPY")
 
 
-def distill_row(name, data, key):
-    vals = [data[s][d][key]["median"] for s in ("NIFTY", "BANKNIFTY") for d in ("interp", "wing")]
-    return name + " & " + " & ".join("%.2f" % v for v in vals) + '\\\\'
+def distill_row(name, side, key, data):
+    return name + " & " + " & ".join("%.2f" % data[s][side][key]["median"] for s in FIVE) + r"\\"
 
 
-drows = [distill_row("Blend", DS, "blend")]
-for title, data in (("One SSVI slice", DS), ("One convex price spline", DP)):
-    drows.append('\\midrule\\multicolumn{5}{l}{\\emph{' + title + '}}\\\\')
-    for name, key in (("Market quotes", "mkt"), ("Blend prices", "grid"), ("Both, 0.5", "both_0.5"),
-                      ("Both, 1", "both_1.0"), ("Both, 2", "both_2.0")):
-        drows.append(distill_row(name, data, key))
-dtex = r"""\begin{table}[t]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Distilling the blend, validation split (July to December 2025): median held-out error (\%). Blend prices: fitted only to the blend on a strike grid. Both, $L$: fitted to the market quotes and the blend, with the grid weighted $L$ times the quotes.}
+drows = []
+for side, title in (("interp", "Inside the quotes"), ("wing", "Wings")):
+    drows.append(r"\midrule\multicolumn{6}{l}{\emph{" + title + r"}}\\")
+    drows.append(distill_row("Blend", side, "blend", DS))
+    for name, data in (("One SSVI slice", DS), ("One convex price spline", DP)):
+        drows.append(r"\midrule\multicolumn{6}{l}{\emph{" + name + r"}}\\")
+        for rn, key in (("Market quotes", "mkt"), ("Blend prices", "grid"), ("Both, 0.5", "both_0.5"),
+                        ("Both, 1", "both_1.0"), ("Both, 2", "both_2.0")):
+            drows.append(distill_row(rn, side, key, data))
+dtex = r"""\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Distilling the blend: median held-out error (\%), on the validation split (July to December 2025) for the Indian indices and on SPY in 2022. Blend prices: fitted only to the blend on a strike grid. Both, $L$: fitted to the market quotes and the blend, with the grid weighted $L$ times the quotes.}
 \label{tab:distill}
-\begin{tabular}{lrrrr}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr}
 \toprule
- & \multicolumn{2}{c}{NIFTY} & \multicolumn{2}{c}{BANKNIFTY}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Model & Inside & Wings & Inside & Wings\\
-\midrule
-""" + "\n".join(drows) + "\n" + r"""\bottomrule
-\end{tabular}
-\end{table}
+Model & NIFTY & BANKNIFTY & FINNIFTY & MIDCPNIFTY & SPY (2022)\\
+""" + '\n'.join(drows) + '\n' + r"""\bottomrule
+\end{tabular*}
+\end{table*}
 """
 (OUT / "distill.tex").write_text(dtex)
 print(dtex)
 for title, data in (("One SSVI slice", DS), ("One convex price spline", DP)):
-    print(title, "validation distillation, share failing the grid check:",
-          {s: data[s]["grid_violating_pct"] for s in ("NIFTY", "BANKNIFTY")})
+    print(title, "distillation, share failing the grid check:", {s: data[s]["grid_violating_pct"] for s in FIVE})

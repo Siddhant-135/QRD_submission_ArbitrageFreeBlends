@@ -13,7 +13,7 @@
    plain SSVI fit that the distilled curve keeps:  retained = (err_mkt - err_x) / (err_mkt - err_blend), per split, on medians.
 
 An empirical question: the blend does not collapse to SSVI in general, so nothing here assumes it does.
-Usage: distill_ssvi.py val|test [SYM ...]
+Usage: distill_ssvi.py val|test [SYM ...]   (SPY: pass spy SPY; scored on SPY 2022)
 """
 import os, sys
 os.environ["OMP_NUM_THREADS"] = "1"
@@ -106,8 +106,13 @@ def eval_one(i):
 def run(split, syms):
     res = {}
     for sym in syms:
-        data = R.load_slices(sym)
-        d = R.subset(data, R.day_split(data)[split]); masks = R.strike_holdout(d)
+        if sym == "SPY":   # SPY 2022, the split the paper uses for SPY; the split argument is not used
+            data = dict(np.load(ROOT / "results/spy/SPY.npz"))
+            d = R.subset(data, data["date"] >= np.datetime64("2022-01-01"))
+        else:
+            data = R.load_slices(sym)
+            d = R.subset(data, R.day_split(data)[split])
+        masks = R.strike_holdout(d)
         CTX.clear(); CTX.update(d=d, masks=masks)
         ctx = mp.get_context("fork")
         with ctx.Pool(8) as pool:

@@ -95,11 +95,14 @@ python tools/make_ablation.py
 ```
 
 The distillation (Table 4) fits the blend's prices with one SSVI slice and, separately, one convex price spline,
-on the validation split (NIFTY and BANKNIFTY, July to December 2025). Run the SSVI script first:
+on the validation split (July to December 2025) for the four Indian indices, and on SPY in 2022.
+Run the SSVI script first:
 
 ```bash
-python scripts/experiments/distill_ssvi.py val NIFTY BANKNIFTY
-python scripts/experiments/distill_spline.py val NIFTY BANKNIFTY
+python scripts/experiments/distill_ssvi.py val NIFTY BANKNIFTY FINNIFTY MIDCPNIFTY
+python scripts/experiments/distill_spline.py val NIFTY BANKNIFTY FINNIFTY MIDCPNIFTY
+python scripts/experiments/distill_ssvi.py spy SPY    # SPY 2022; needs results/spy/SPY.npz
+python scripts/experiments/distill_spline.py spy SPY
 python tools/make_ablation.py              # writes out/tables/ablation.tex and out/tables/distill.tex
 ```
 
@@ -156,7 +159,7 @@ tools/
   make_ablation.py               Table 3, the ablation, and Table 4, distillation
 results/
   combine/                       blend + spline holdout results per underlying
-  distill/                       distillation results on the validation split
+  distill/                       distillation results: validation split, and SPY 2022
   practical/                     next-day, stability, calendar, composition and speed results
   blend_full/                    full evaluation, comparisons, timing and single-stock results
 ```

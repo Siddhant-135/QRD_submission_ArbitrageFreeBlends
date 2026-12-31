@@ -1,0 +1,102 @@
+{
+ "SPY": {
+  "interp": {
+   "blend": {
+    "median": 0.402,
+    "ratio_vs_blend": 1.0,
+    "win_vs_mkt": 0.416
+   },
+   "mkt": {
+    "median": 0.326,
+    "ratio_vs_blend": 0.941,
+    "win_vs_mkt": 0.0,
+    "median_ratio_vs_single_ssvi": 0.277
+   },
+   "grid": {
+    "median": 2.56,
+    "ratio_vs_blend": 6.749,
+    "win_vs_mkt": 0.064,
+    "retained_gain": null,
+    "median_ratio_vs_single_ssvi": 1.035
+   },
+   "both_0.5": {
+    "median": 2.309,
+    "ratio_vs_blend": 5.767,
+    "win_vs_mkt": 0.072,
+    "retained_gain": null,
+    "median_ratio_vs_single_ssvi": 1.259
+   },
+   "both_1.0": {
+    "median": 2.341,
+    "ratio_vs_blend": 6.089,
+    "win_vs_mkt": 0.069,
+    "retained_gain": null,
+    "median_ratio_vs_single_ssvi": 1.172
+   },
+   "both_2.0": {
+    "median": 2.432,
+    "ratio_vs_blend": 6.322,
+    "win_vs_mkt": 0.068,
+    "retained_gain": null,
+    "median_ratio_vs_single_ssvi": 1.113
+   },
+   "n": 1464
+  },
+  "wing": {
+   "blend": {
+    "median": 5.696,
+    "ratio_vs_blend": 1.0,
+    "win_vs_mkt": 0.512
+   },
+   "mkt": {
+    "median": 6.073,
+    "ratio_vs_blend": 1.022,
+    "win_vs_mkt": 0.0,
+    "median_ratio_vs_single_ssvi": 0.516
+   },
+   "grid": {
+    "median": 7.53,
+    "ratio_vs_blend": 1.161,
+    "win_vs_mkt": 0.375,
+    "retained_gain": -3.858,
+    "median_ratio_vs_single_ssvi": 0.876
+   },
+   "both_0.5": {
+    "median": 7.962,
+    "ratio_vs_blend": 1.239,
+    "win_vs_mkt": 0.337,
+    "retained_gain": -5.002,
+    "median_ratio_vs_single_ssvi": 0.808
+   },
+   "both_1.0": {
+    "median": 7.876,
+    "ratio_vs_blend": 1.206,
+    "win_vs_mkt": 0.346,
+    "retained_gain": -4.773,
+    "median_ratio_vs_single_ssvi": 0.825
+   },
+   "both_2.0": {
+    "median": 7.697,
+    "ratio_vs_blend": 1.179,
+    "win_vs_mkt": 0.361,
+    "retained_gain": -4.299,
+    "median_ratio_vs_single_ssvi": 0.841
+   },
+   "n": 1464
+  },
+  "fidelity_to_blend_median": {
+   "mkt": 3.108,
+   "grid": 2.274,
+   "both_0.5": 2.4,
+   "both_1.0": 2.319,
+   "both_2.0": 2.295
+  },
+  "grid_violating_pct": {
+   "mkt": 0.0,
+   "grid": 0.0,
+   "both_0.5": 0.0,
+   "both_1.0": 0.0,
+   "both_2.0": 0.0
+  }
+ }
+}
