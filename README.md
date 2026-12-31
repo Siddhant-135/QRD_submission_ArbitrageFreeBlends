@@ -205,6 +205,12 @@ results/
 - US: Kaggle `kylegraupe/spy-daily-eod-options-quotes-2020-2022` (CC0-1.0) for SPY, and the Kaggle `kylegraupe`
   AAPL, TSLA and NVDA option data for the single stocks.
 
+## License
+
+MITNC-1.1 ("MIT + No Capture"); see `LICENSE`. Here NC means *No Capture*, not non-commercial: use, copying, modification and
+commercial use are all permitted, except for AI developers that the license defines as Excluded Parties. This is a
+source-available license, not an OSI open-source one. The market data is not covered and keeps its own terms.
+
 ## Authors
 
 - Preesha Agrawal, Department of Computer Science, IIT Delhi
