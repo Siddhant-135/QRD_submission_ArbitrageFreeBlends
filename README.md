@@ -52,6 +52,7 @@ On macOS `torch` or `scipy` may need Homebrew libraries on `DYLD_FALLBACK_LIBRAR
 ```bash
 python tools/make_tables.py         # the other tables, into out/tables and out/figures
 python tools/make_table2_fig1.py    # Table 2 (main_ssvi.tex) and Figure 1 (relative.pdf)
+python tools/make_ablation.py       # Table 3, the ablation: what each piece of the blend contributes
 ```
 
 ## Rerun from raw data
@@ -81,6 +82,16 @@ python scripts/experiments/blend_fast.py time      # fitting speed
 python scripts/experiments/svi_repair_speed.py     # arbitrage-free SVI: errors and time
 python scripts/experiments/blend_jac.py            # exact derivatives: fitting speed and errors
 python scripts/experiments/blend_jac.py one        # the same with a single start
+```
+
+The ablation (Table 3) changes one part of the blend at a time: one SSVI slice, the two variances averaged
+instead of the two prices, and raw SVI slices in place of SSVI. The last two are fitted by
+`scripts/experiments/other_blends.py`, which needs the test fits of `blend_full_eval.py` and writes
+`results/blend_full/other_blends.json`:
+
+```bash
+python scripts/experiments/other_blends.py
+python tools/make_ablation.py
 ```
 
 Timings depend on the machine; run them on an otherwise idle one. The fitting times in the paper are those of
@@ -125,10 +136,12 @@ scripts/
     blend_jac.py                 blend and blend-lite with exact derivatives
     us_stocks.py                 AAPL, NVDA, TSLA
     ablation_baselines.py        guaranteed baselines and block-bootstrap intervals
+    other_blends.py              ablation: variance-averaged and SVI-slice blends, with arbitrage shares
 src/smilekan/                    shared library: data loading, finance, fitters, baselines, evaluation
 tools/
   make_tables.py                 the other paper tables and the ratio figure
   make_table2_fig1.py            Table 2 and Figure 1
+  make_ablation.py               Table 3, the ablation
 results/
   combine/                       blend + spline holdout results per underlying
   practical/                     next-day, stability, calendar, composition and speed results
