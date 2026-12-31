@@ -11,7 +11,6 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]; R = ROOT / "results"
 OUT = ROOT / "out"; (OUT / "tables").mkdir(parents=True, exist_ok=True); (OUT / "figures").mkdir(exist_ok=True)
 S = json.loads((R / "blend_full/summary.json").read_text())["holdout"]
-F = json.loads((R / "blend_full/kr_f4.json").read_text())
 A = json.loads((R / "blend_full/ablation.json").read_text())
 G = json.loads((R / "blend_full/svi_repair_speed.json").read_text())
 ALL = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "SPY")
@@ -33,10 +32,10 @@ def cells(vals):
 
 rows, med = [], {}
 for j, (side, title) in enumerate((("interp", "Inside the quotes"), ("wing", "Wings"))):
-    rows.append(r"\midrule\multicolumn{10}{l}{\emph{%s}}\\" % title)
+    rows.append(r"\midrule\multicolumn{9}{l}{\emph{%s}}\\" % title)
     for s in ALL:
         h = S[s][side]
-        v = dict(svi=h["blend"]["all"]["svi_median"], f4=F[s][side]["f4"], hh=h["hh"]["all"]["median"],
+        v = dict(svi=h["blend"]["all"]["svi_median"], hh=h["hh"]["all"]["median"],
                  svi_free=G[s]["svi3_repaired"][side], ssvi=A[s][side]["ssvi"]["median"], spline=spline(s, j),
                  blend=h["blend"]["all"]["median"], lite=h["lite"]["all"]["median"])
         med[s, side] = v
