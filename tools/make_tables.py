@@ -1,5 +1,5 @@
 """Tables and the ratio figure for the QRD paper, from stored results only."""
-import json
+import json, sys
 from pathlib import Path
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
@@ -54,15 +54,15 @@ for s in ("NIFTY", "BANKNIFTY"):
     past.append(f"{s} & {num(h['smiles'])} & " + " & ".join(c) + r"\\")
 (OUT / "tables/past.tex").write_text("\n".join(past) + "\n")
 
-nxt = [r"\midrule\multicolumn{8}{l}{\emph{Next-day median error (\%)}}\\"]
+nxt = [r"\midrule\multicolumn{7}{l}{\emph{Next-day median error (\%)}}\\"]
 for s in IN:
     o, n = P[s], S["forward"][s]
     nxt.append(row(f"{s} & {num(n['pairs'])}", [o["svi"]["nextday_median"], o["hh"]["nextday_median"], o["cps"]["nextday_median"],
-               n["blend"]["nextday_median"], n["lite"]["nextday_median"], o["comb"]["nextday_median"]]) + r"\\")
-nxt.append(r"\midrule\multicolumn{8}{l}{\emph{Day-to-day movement of the curve, relative to SVI}}\\")
+               n["blend"]["nextday_median"], n["lite"]["nextday_median"]]) + r"\\")
+nxt.append(r"\midrule\multicolumn{7}{l}{\emph{Day-to-day movement of the curve, relative to SVI}}\\")
 for s in IN:
     o, n = P[s], S["forward"][s]
-    v = [1, o["hh"]["move_ratio"], o["cps"]["move_ratio"], n["blend"]["move_ratio"], n["lite"]["move_ratio"], o["comb"]["move_ratio"]]
+    v = [1, o["hh"]["move_ratio"], o["cps"]["move_ratio"], n["blend"]["move_ratio"], n["lite"]["move_ratio"]]
     nxt.append(f"{s} & & " + " & ".join(f"{x:.2f}" for x in v) + r"\\")
 (OUT / "tables/next.tex").write_text("\n".join(nxt) + "\n")
 
@@ -103,7 +103,8 @@ for side, title in (("interp", "Inside the quotes"), ("wing", "Wings")):
 (OUT / "tables/ablation.tex").write_text("\n".join(rows) + "\n")
 
 if not (HERE.parent / "data/processed/slices/NIFTY.npz").exists() or not (R / "blend_full/NIFTY_test.npz").exists():
-    raise SystemExit("tables written; the decomposition figure needs the data and blend_full_eval.py")
+    print("tables written; the decomposition figure needs the data and blend_full_eval.py")
+    sys.exit(0)
 import sys
 sys.path[:0] = [str(HERE.parent / "src"), str(HERE.parent / "scripts"), str(HERE.parent / "scripts/experiments")]
 import two_ssvi_mixture as M
