@@ -54,6 +54,6 @@ for a, side, title in zip(ax, ("interp", "wing"), ("Inside the quotes", "Wings")
         a.bar(x + (j - 1.5) * 0.2, [100 * med[s, side][key] / med[s, side]["svi_free"] for s in ALL], 0.2,
               label=lab, color=col)
     a.axhline(100, color="k", lw=0.7, ls="--"); a.set_title(title); a.set_xticks(x, labels, fontsize=7)
-ax[0].set_ylabel("Median error (SVI = 100)")
+ax[0].set_ylabel("Median error (SVI-AF = 100)")
 fig.legend(*ax[0].get_legend_handles_labels(), frameon=False, fontsize=8, loc="lower center", ncol=4)
 fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(OUT / "figures/relative.pdf")
