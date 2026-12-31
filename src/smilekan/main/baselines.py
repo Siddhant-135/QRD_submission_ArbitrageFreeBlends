@@ -10,6 +10,7 @@ from scipy.optimize import least_squares
 
 from . import formula_calibration as L
 from .finance import durrleman_g
+from ..parallel import fork_context
 
 expit = lambda x: 1 / (1 + np.exp(-np.clip(x, -40, 40)))
 logit = lambda p: np.log(p / (1 - p))
@@ -86,7 +87,7 @@ def fit_family(fam, data, lam=0.0, chunk=500, workers=1, **kw):
         # fork keeps non-picklable families (lambdified expressions) usable in the children
         global _JOBS
         _JOBS = jobs
-        with mp.get_context("fork").Pool(workers) as pool:
+        with fork_context().Pool(workers) as pool:
             out = pool.map(_fit_job, range(len(jobs)))
     else:
         out = [_fit_chunk(j) for j in jobs]

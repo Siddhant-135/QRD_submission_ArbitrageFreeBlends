@@ -1,0 +1,3 @@
+# Not needed for the paper's tables or the main experiments.
+kaggle>=1.6           # scripts/download_data.py: automatic download of the US option data
+torch==2.8.0          # only scripts/experiments/composition_clean.py (composition-model check)

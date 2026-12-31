@@ -19,6 +19,7 @@ import two_ssvi_mixture as M
 import blend_fast as F
 import practical_metrics as P
 import svi_repair_speed as SVI
+from smilekan.parallel import fork_context
 from smilekan import data as R, runlog
 
 SYMS = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "SPY")
@@ -107,7 +108,7 @@ def main():
                 f(i)
             out[name] = dict(ms=round(1000 * (time.perf_counter() - t) / len(idx), 1))
         for name in ("blend", "lite"):
-            with mp.get_context("fork").Pool(8) as pool:
+            with fork_context().Pool(8) as pool:
                 U = pool.map(job, [(name, *args(i), i) for i in range(len(d["theta"]))], chunksize=8)
             pred = np.array([M.model_sqrt_y(u, th, z) for u, th, z in zip(U, d["theta"], d["z"])])
             for side in ("interp", "wing"):
@@ -130,7 +131,7 @@ def one_seed():
         for i in idx:
             fit("lightest", *args(i), int(i))
         out = dict(ms=round(1000 * (time.perf_counter() - t) / len(idx), 1))
-        with mp.get_context("fork").Pool(8) as pool:
+        with fork_context().Pool(8) as pool:
             U = pool.map(job, [("lightest", *args(i), i) for i in range(len(d["theta"]))], chunksize=8)
         pred = np.array([M.model_sqrt_y(u, th, z) for u, th, z in zip(U, d["theta"], d["z"])])
         for side in ("interp", "wing"):

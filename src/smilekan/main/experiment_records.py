@@ -1,5 +1,9 @@
 """Record experiments in the registry and, optionally, beside their artifacts."""
-import csv, datetime as dt, fcntl, hashlib, json, platform, subprocess, sys
+import csv, datetime as dt, hashlib, json, platform, subprocess, sys
+try:
+    import fcntl          # not available on Windows
+except ImportError:
+    fcntl = None
 from pathlib import Path
 import numpy as np
 
@@ -53,7 +57,8 @@ def log(name, config, metrics, record_path=None, status="completed", artifact_pa
     path = ROOT / "results/registry.csv"
     path.parent.mkdir(exist_ok=True)
     with open(path, "a", newline="") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
+        if fcntl:
+            fcntl.flock(f, fcntl.LOCK_EX)
         w = csv.DictWriter(f, FIELDS, lineterminator="\n")
         if f.tell() == 0:
             w.writeheader()

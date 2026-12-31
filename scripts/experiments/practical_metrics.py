@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/experiments")]
 import two_ssvi_mixture as M
 import fit_price_splines as CPS
+from smilekan.parallel import fork_context
 from smilekan import data as R, fit as L, extract as X, discover as D, baselines as B, evalstats as E, runlog
 from smilekan.finance import black_price
 
@@ -109,7 +110,7 @@ def holdout(split):
     for sym in (("NIFTY", "BANKNIFTY") if split == "val" else SYMS + ("SPY",)):
         d = load(sym, split); masks = R.strike_holdout(d)
         CTX.clear(); CTX.update(d=d, masks=masks, svi=parametric(L.SVI, dict(d, mask=masks["fit"])))
-        with mp.get_context("fork").Pool(8) as pool:
+        with fork_context().Pool(8) as pool:
             out = pool.map(holdout_one, range(len(d["theta"])), chunksize=8)
         err = np.array([o[0] for o in out]); bad = np.array([o[1] for o in out])
         np.savez_compressed(OUT / f"cpsvi_{sym}_{split}.npz", err=err, bad=bad, weights=WEIGHTS)
@@ -173,7 +174,7 @@ def full(weight):
         d = load(sym, "test")
         CTX.clear(); CTX.update(d=d)
         n = len(d["theta"])
-        ctx = mp.get_context("fork")
+        ctx = fork_context()
         with ctx.Pool(8) as pool:
             jobs = [(d["z"][i][d["mask"][i]], d["y"][i][d["mask"][i]], d["theta"][i], i) for i in range(n)]
             U = np.array(pool.map(M.fit_one, jobs, chunksize=8))

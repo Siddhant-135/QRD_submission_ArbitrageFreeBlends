@@ -18,6 +18,7 @@ import two_ssvi_mixture as M
 import blend_fast as F
 import svi_repair_speed as S
 import practical_metrics as P
+from smilekan.parallel import fork_context
 from smilekan import data as R, fit as L, evalstats as E
 from smilekan.main.data import repair_calls, atm_total_var
 from smilekan.finance import black_price
@@ -66,7 +67,7 @@ res = {}
 for sym in ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"):
     d = R.load_slices(sym); d = R.subset(d, R.day_split(d)["test"])
     CTX.clear(); CTX.update(d=d, masks=R.strike_holdout(d))
-    with mp.get_context("fork").Pool(8) as pool:
+    with fork_context().Pool(8) as pool:
         a = np.array(pool.map(one, range(len(d["theta"])), chunksize=8))
     r = {}
     for s, name in enumerate(("interp", "wing")):

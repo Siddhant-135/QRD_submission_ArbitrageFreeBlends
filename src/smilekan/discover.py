@@ -13,6 +13,7 @@ from itertools import combinations
 import numpy as np
 from . import model as M, extract as X, fit as L
 from .finance import arbitrage_report
+from .parallel import fork_context
 
 TIE = 1.02          # median paired select-loss ratio that counts as a tie
 FLOOR = 1e-6        # vol-RMSE floor so exact fits (1e-10 vs 1e-11) compare as equal
@@ -72,7 +73,7 @@ def _score(terms):
 def score_all(terms_list, fit_d, sel_d, test_d, workers=1):
     _JOB["data"] = (fit_d, sel_d, test_d)
     if workers > 1:          # fork: the data is inherited, not pickled; children use numpy only
-        with mp.get_context("fork").Pool(workers) as pool:
+        with fork_context().Pool(workers) as pool:
             return pool.map(_score, terms_list, chunksize=1)
     return [_score(t) for t in terms_list]
 

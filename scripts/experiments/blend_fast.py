@@ -12,6 +12,7 @@ from scipy.optimize import least_squares
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/experiments")]
 import two_ssvi_mixture as M
+from smilekan.parallel import fork_context
 from smilekan import data as R, runlog
 
 STARTS = [np.array(v, float) for v in ([0, -.3, -1, 0, .3, -1, 0], [-.3, -.5, -.5, .6, 0, -2, .5], [-1, 0, 0, .3, -.3, -1.5, -1])]
@@ -46,7 +47,7 @@ def score(split, variants, syms):
         base = np.load(ROOT / f"results/mixture/{sym}_{split}.npz"); assert (base["date"] == d["date"]).all()
         for v in variants:
             jobs = [(v, d["z"][i][masks["fit"][i]], d["y"][i][masks["fit"][i]], d["theta"][i], i) for i in range(len(d["theta"]))]
-            with mp.get_context("fork").Pool(8) as pool:
+            with fork_context().Pool(8) as pool:
                 U = pool.map(job, jobs, chunksize=8)
             pred = np.array([M.model_sqrt_y(u, th, z) for u, th, z in zip(U, d["theta"], d["z"])])
             for s in ("interp", "wing"):

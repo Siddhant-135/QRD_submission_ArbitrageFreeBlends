@@ -17,6 +17,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/ex
 import two_ssvi_mixture as M
 import svi_repair_speed as S
 import practical_metrics as P
+from smilekan.parallel import fork_context
 from smilekan import data as R, fit as L, evalstats as E
 warnings.filterwarnings("ignore"); np.seterr(all="ignore")
 CTX = {}
@@ -44,7 +45,7 @@ def med(v):
 
 def run(d):
     CTX.clear(); CTX.update(d=d, masks=R.strike_holdout(d))
-    with mp.get_context("fork").Pool(8) as pool:
+    with fork_context().Pool(8) as pool:
         a = np.array(pool.map(one, range(len(d["theta"])), chunksize=4))
     return dict(smiles=len(d["theta"]), interp=dict(spline=med(a[:, 0]), svi_af=med(a[:, 1])),
                 wing=dict(spline=med(a[:, 2]), svi_af=med(a[:, 3])), failed=int((a[:, 4] == 4).sum()))

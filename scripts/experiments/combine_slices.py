@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/experiments")]
 import two_ssvi_mixture as M
 import fit_price_splines as CPS
+from smilekan.parallel import fork_context
 from smilekan import data as R, fit as L, extract as X, discover as D, baselines as B, evalstats as E, runlog
 from smilekan.finance import black_price
 from scipy.stats import norm
@@ -63,7 +64,7 @@ def main():
         base = np.load(ROOT / f"results/mixture/{sym}_{split}.npz")
         assert (base["date"] == d["date"]).all()
         CTX.update(d=d, masks=masks, U=base["params"])
-        with mp.get_context("fork").Pool(6) as pool:
+        with fork_context().Pool(6) as pool:
             E3 = np.array(pool.map(one, range(len(d["theta"])), chunksize=8))      # (smile, weight, split)
         fit_d = dict(d, mask=masks["fit"])
         fam = X.family(["hyp", "hyp"])

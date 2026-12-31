@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/experiments")]
 import two_ssvi_mixture as M
 import practical_metrics as P
+from smilekan.parallel import fork_context
 from smilekan import data as R, evalstats as E, runlog
 from smilekan.main.evaluation import block_bootstrap
 
@@ -74,7 +75,7 @@ def main():
         out, errs = {}, {}
         for name, (price, _, _) in MODELS.items():
             jobs = [(name, d["z"][i][masks["fit"][i]], d["y"][i][masks["fit"][i]], d["theta"][i], i) for i in range(len(d["theta"]))]
-            with mp.get_context("fork").Pool(8) as pool:
+            with fork_context().Pool(8) as pool:
                 U = pool.map(fit, jobs, chunksize=8)
             pred = []
             for u, th, z in zip(U, d["theta"], d["z"]):

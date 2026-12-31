@@ -21,6 +21,7 @@ import two_ssvi_mixture as M
 import blend_fast as F
 import ablation_baselines as A
 import practical_metrics as P
+from smilekan.parallel import fork_context
 from smilekan import data as R, fit as L, runlog
 
 SYMS = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "SPY")
@@ -145,7 +146,7 @@ def main():
                 m = masks["fit"][i]; svi_repaired(d["z"][i][m], d["y"][i][m], d["theta"][i], n)
             sec = (time.perf_counter() - t) / len(idx)
             jobs = [(d["z"][i][masks["fit"][i]], d["y"][i][masks["fit"][i]], d["theta"][i], n) for i in range(len(d["theta"]))]
-            with mp.get_context("fork").Pool(8) as pool:
+            with fork_context().Pool(8) as pool:
                 fits = pool.map(job, jobs, chunksize=8)
             U = np.array([f[0] for f in fits])
             pred = np.sqrt(np.maximum(L.SVI.fn(d["z"], U), 1e-10))

@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/experiments")]
 import two_ssvi_mixture as M
 import practical_metrics as P
+from smilekan.parallel import fork_context
 from smilekan import data as R, runlog
 
 SYMS = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "SPY")
@@ -96,7 +97,7 @@ def main():
                "svi": {s: round(float(100 * np.nanmedian(base[f"svi_{s}"])), 3) for s in ("interp", "wing")}}
         for name, (price, _, _) in MODELS.items():
             jobs = [(name, d["z"][i][masks["fit"][i]], d["y"][i][masks["fit"][i]], d["theta"][i], i) for i in range(len(d["theta"]))]
-            with mp.get_context("fork").Pool(8) as pool:
+            with fork_context().Pool(8) as pool:
                 got = pool.map(fit, jobs, chunksize=8)
             pred = []
             for (u, _), th, z in zip(got, d["theta"], d["z"]):

@@ -17,6 +17,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/ex
 import two_ssvi_mixture as M
 import blend_fast as F
 import practical_metrics as P
+from smilekan.parallel import fork_context
 from smilekan import data as R, fit as L, extract as X, discover as D, evalstats as E, runlog
 
 OUT = ROOT / "results/blend_full"
@@ -26,7 +27,7 @@ CTX = {}
 
 def fit_all(d, mask):
     jobs = lambda v: [(v, d["z"][i][mask[i]], d["y"][i][mask[i]], d["theta"][i], i) for i in range(len(d["theta"]))]
-    with mp.get_context("fork").Pool(8) as pool:
+    with fork_context().Pool(8) as pool:
         return {n: np.array(pool.map(F.job, jobs(v), chunksize=8)) for n, v in VAR.items()}
 
 
@@ -66,7 +67,7 @@ def holdout(sym, split, d, base, spline):
     errs = {}
     if spline:
         CTX.update(d=d, masks=masks, U=U)
-        with mp.get_context("fork").Pool(8) as pool:
+        with fork_context().Pool(8) as pool:
             ex = pool.map(extra_one, range(len(d["theta"])), chunksize=8)
         E2 = np.array([e[0] for e in ex]); bad = np.array([e[1] for e in ex])
         for j, n in enumerate(VAR):
@@ -139,7 +140,7 @@ def forward(sym):
     for day in days:
         idx = np.flatnonzero(d["date"] == day); idx = idx[np.argsort(d["expiry"][idx])]
         cal += list(zip(idx[:-1], idx[1:]))
-    with mp.get_context("fork").Pool(8) as pool:
+    with fork_context().Pool(8) as pool:
         Pn = [r for r in pool.map(pair_one, pairs, chunksize=8) if r is not None]
         C = np.array([r for r in pool.map(calendar_one, cal, chunksize=8) if r is not None]).reshape(-1, len(VAR))
     old = np.load(ROOT / f"results/practical/full_{sym}.npz")

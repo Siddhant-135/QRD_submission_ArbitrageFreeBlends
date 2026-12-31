@@ -25,6 +25,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/ex
 import two_ssvi_mixture as M
 import blend_fast as F
 import practical_metrics as P
+from smilekan.parallel import fork_context
 from smilekan import data as R, evalstats as E, runlog
 from smilekan.finance import black_price
 
@@ -108,7 +109,7 @@ def run(split, syms):
             d = R.subset(data, R.day_split(data)[split])
         masks = R.strike_holdout(d)
         CTX.clear(); CTX.update(d=d, masks=masks)
-        ctx = mp.get_context("fork")
+        ctx = fork_context()
         with ctx.Pool(8) as pool:
             out = pool.map(fit_one, range(len(d["theta"])), chunksize=8)
         CTX["fits"] = [o[0] for o in out]; CTX["grids"] = [o[1] for o in out]

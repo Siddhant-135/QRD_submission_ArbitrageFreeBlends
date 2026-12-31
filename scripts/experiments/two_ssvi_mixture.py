@@ -17,6 +17,7 @@ from scipy.special import ndtr
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
+from smilekan.parallel import fork_context
 from smilekan import data as R, fit as L, extract as X, discover as D, baselines as B, runlog
 import market_violations as MV
 
@@ -133,7 +134,7 @@ def main():
             t = time.time()
             jobs = [(fit_d["z"][i][fit_d["mask"][i]], fit_d["y"][i][fit_d["mask"][i]], fit_d["theta"][i], i)
                     for i in range(len(fit_d["theta"]))]
-            with mp.get_context("fork").Pool(8) as pool:
+            with fork_context().Pool(8) as pool:
                 U = np.array(pool.map(fit_one, jobs, chunksize=8))
             seconds = time.time() - t
             pred = np.array([model_sqrt_y(u, th, z) for u, th, z in zip(U, d_all["theta"], d_all["z"])])

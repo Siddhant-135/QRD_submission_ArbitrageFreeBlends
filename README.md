@@ -42,10 +42,22 @@ calibrated to be arbitrage-free.
 
 ## Setup
 
+Python 3.9 to 3.12 on macOS, Linux or Windows.
+
 ```bash
-pip install -r requirements.txt
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt                        # pinned to the versions used for the paper
+pip install -r requirements-optional.txt               # optional: Kaggle downloads, and torch for composition_clean.py
 ```
-On macOS `torch` or `scipy` may need Homebrew libraries on `DYLD_FALLBACK_LIBRARY_PATH`.
+
+The core code does not need `torch`. On macOS `scipy` may need Homebrew libraries on `DYLD_FALLBACK_LIBRARY_PATH`;
+the scripts set this themselves.
+
+Check the install (about a minute, no raw data needed): `python scripts/smoke_test.py`. It checks the package versions,
+reruns the table generators on the stored results and compares each table's SHA-256 with `tests/expected_tables.sha256`.
+
+Windows: the scripts parallelise with a `fork` pool, which Windows lacks, so there they run in a single process.
+The results are the same and the runs are slower. `SMILEKAN_SERIAL=1` forces this on any platform.
 
 ## Rebuild the paper's tables from the stored results
 
@@ -58,12 +70,31 @@ python tools/make_smile_fig.py      # Figure 1, one smile (needs the NIFTY slice
 
 ## Rerun from raw data
 
-No market data is included.
+No market data is included. Do this first of all.
 
-- India: NSE end-of-day F&O bhavcopy files (check NSE's terms of use). `python scripts/main/download_option_data.py
-  --start 2022-01-01 --end 2026-12-24`, then `scripts/build_slices.py` (NIFTY, BANKNIFTY) and `scripts/experiments/build_new_indices.py`.
-- US: Kaggle `kylegraupe/spy-daily-eod-options-quotes-2020-2022` (CC0-1.0), saved as
-  `data/raw/spy_2020_2022.csv`, then `scripts/build_spy.py`.
+**Step 1: download the data.**
+
+```bash
+python scripts/download_data.py
+```
+
+This fetches the NSE end-of-day F&O bhavcopy files (2022-01-01 to 2026-12-24, one request per calendar day,
+resumable; check NSE's terms of use) into `data/raw`, and the four Kaggle option datasets (CC0-1.0):
+`kylegraupe/spy-daily-eod-options-quotes-2020-2022` (SPY), `kylegraupe/aapl-options-data-2016-2020`,
+`kylegraupe/tsla-daily-eod-options-quotes-2019-2022` and `kylegraupe/nvda-daily-option-chains-q1-2020-to-q4-2022`.
+The Kaggle part needs `pip install kaggle` and an API token (`~/.kaggle/kaggle.json`). Without one, the script prints
+the links and where to put each file: `data/raw/spy_2020_2022.csv` and `data/raw/stocks/<TICKER>/`.
+`--skip-nse` and `--skip-kaggle` do one part only.
+
+**Step 2: build the slices.**
+
+```bash
+python scripts/build_slices.py                       # NIFTY, BANKNIFTY
+python scripts/experiments/build_new_indices.py      # FINNIFTY, MIDCPNIFTY
+python scripts/build_spy.py                          # SPY
+```
+
+**Step 3: run the experiments.**
 
 Then, in this order:
 
@@ -110,12 +141,12 @@ python tools/make_ablation.py              # writes out/tables/ablation.tex and 
 Timings depend on the machine; run them on an otherwise idle one. The fitting times in the paper are those of
 `blend_jac.py` and `svi_repair_speed.py`. Its error tables use the fits of `blend_fast.py`.
 
-Single stocks (Kaggle `kylegraupe` AAPL, TSLA, NVDA; one folder of CSVs per ticker) and the other guaranteed
+Single stocks (AAPL, TSLA, NVDA, downloaded by step 1 into `data/raw/stocks/<TICKER>/`) and the other guaranteed
 baselines:
 
 ```bash
-python scripts/experiments/us_stocks.py STOCKS_DIR
-python scripts/experiments/us_stocks.py STOCKS_DIR --dump stocks.pkl
+python scripts/experiments/us_stocks.py data/raw/stocks
+python scripts/experiments/us_stocks.py data/raw/stocks --dump stocks.pkl
 python scripts/experiments/ablation_baselines.py stocks.pkl
 ```
 
@@ -127,7 +158,9 @@ The keys `mix` and `comb` in the result files mean the blend and blend + spline.
 
 ```
 scripts/
-  main/download_option_data.py   NSE F&O bhavcopy download
+  smoke_test.py                  install check against the stored results and expected table checksums
+  download_data.py               step 1: downloads all raw data (NSE bhavcopy and the Kaggle option datasets)
+  main/download_option_data.py   the NSE F&O bhavcopy downloader that download_data.py calls
   build_slices.py                NIFTY / BANKNIFTY slices: forwards, filters, arbitrage repair
   build_spy.py                   SPY slices from the Kaggle CSV
   market_violations.py           static-arbitrage violations in the raw market quotes
@@ -152,8 +185,8 @@ scripts/
     other_blends.py              ablation: variance-averaged and SVI-slice blends, with arbitrage shares
     distill_ssvi.py              distillation of the blend into one SSVI slice
     distill_spline.py            distillation of the blend into one convex price spline
-    diagnose_distill.py          per-strike errors of the distilled SSVI slice
-src/smilekan/                    shared library: data loading, finance, fitters, baselines, evaluation
+src/smilekan/                    shared library: data loading, finance, fitters, baselines, evaluation;
+                                 parallel.py is the process pool with a serial fallback for Windows
 tools/
   make_tables.py                 Table 2 (next day), other tables and a ratio figure
   make_table2_fig1.py            Table 1 and a ratio figure
@@ -161,7 +194,7 @@ tools/
   make_ablation.py               Table 3, the ablation, and the distillation results
 results/
   combine/                       blend + spline holdout results per underlying
-  distill/                       distillation results: 2026 test smiles, SPY 2022, and the earlier validation split
+  distill/                       distillation results: 2026 test smiles and SPY 2022
   practical/                     next-day, stability, calendar, composition and speed results
   blend_full/                    full evaluation, comparisons, timing and single-stock results
 ```

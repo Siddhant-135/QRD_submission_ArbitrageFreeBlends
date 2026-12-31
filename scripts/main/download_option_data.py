@@ -63,11 +63,11 @@ def parse(d):
     out["cp"] = out.cp.where(out.kind == "OPT", "")
     return out[COLS]
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", default="2022-01-01")
     ap.add_argument("--end", default="2026-12-24")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     RAW.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     start, end = dt.date.fromisoformat(a.start), dt.date.fromisoformat(a.end)
     # every calendar day: NSE occasionally trades on weekends (budget day, muhurat)
