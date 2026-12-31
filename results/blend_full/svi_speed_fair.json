@@ -1,0 +1,18 @@
+{
+ "lite": 0.032,
+ "svi1": {
+  "seconds": 0.0062,
+  "interp": 0.707,
+  "wing": 6.813
+ },
+ "svi3": {
+  "seconds": 0.0188,
+  "interp": 0.703,
+  "wing": 6.762
+ },
+ "svi8": {
+  "seconds": 0.0489,
+  "interp": 0.702,
+  "wing": 6.735
+ }
+}
