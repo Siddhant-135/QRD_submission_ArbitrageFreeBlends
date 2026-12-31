@@ -52,7 +52,7 @@ On macOS `torch` or `scipy` may need Homebrew libraries on `DYLD_FALLBACK_LIBRAR
 ```bash
 python tools/make_tables.py         # the other tables, into out/tables and out/figures
 python tools/make_table2_fig1.py    # Table 2 (main_ssvi.tex) and Figure 1 (relative.pdf)
-python tools/make_ablation.py       # Table 3, the ablation: what each piece of the blend contributes
+python tools/make_ablation.py       # Tables 3 and 4, the ablation and distillation
 ```
 
 ## Rerun from raw data
@@ -92,6 +92,15 @@ instead of the two prices, and raw SVI slices in place of SSVI. The last two are
 ```bash
 python scripts/experiments/other_blends.py
 python tools/make_ablation.py
+```
+
+The distillation (Table 4) fits the blend's prices with one SSVI slice and, separately, one convex price spline,
+on the validation split (NIFTY and BANKNIFTY, July to December 2025). Run the SSVI script first:
+
+```bash
+python scripts/experiments/distill_ssvi.py val NIFTY BANKNIFTY
+python scripts/experiments/distill_spline.py val NIFTY BANKNIFTY
+python tools/make_ablation.py              # writes out/tables/ablation.tex and out/tables/distill.tex
 ```
 
 Timings depend on the machine; run them on an otherwise idle one. The fitting times in the paper are those of
@@ -137,13 +146,17 @@ scripts/
     us_stocks.py                 AAPL, NVDA, TSLA
     ablation_baselines.py        guaranteed baselines and block-bootstrap intervals
     other_blends.py              ablation: variance-averaged and SVI-slice blends, with arbitrage shares
+    distill_ssvi.py              distillation of the blend into one SSVI slice
+    distill_spline.py            distillation of the blend into one convex price spline
+    diagnose_distill.py          per-strike errors of the distilled SSVI slice
 src/smilekan/                    shared library: data loading, finance, fitters, baselines, evaluation
 tools/
   make_tables.py                 the other paper tables and the ratio figure
   make_table2_fig1.py            Table 2 and Figure 1
-  make_ablation.py               Table 3, the ablation
+  make_ablation.py               Table 3, the ablation, and Table 4, distillation
 results/
   combine/                       blend + spline holdout results per underlying
+  distill/                       distillation results on the validation split
   practical/                     next-day, stability, calendar, composition and speed results
   blend_full/                    full evaluation, comparisons, timing and single-stock results
 ```

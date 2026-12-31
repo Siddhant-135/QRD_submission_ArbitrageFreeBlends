@@ -3,6 +3,8 @@
 Blend: results/blend_full/summary.json. One SSVI slice: results/blend_full/ablation.json.
 Variance averaged, and SVI slices in place of SSVI: results/blend_full/other_blends.json
 (written by scripts/experiments/other_blends.py).
+Distillation (Table 4): results/distill/summary_val_NIFTY_BANKNIFTY.json and
+results/distill/summary_spline_val_NIFTY_BANKNIFTY.json.
 """
 import json
 from pathlib import Path
@@ -51,3 +53,40 @@ print("SVI slices: share of fitted curves with butterfly arbitrage, by market:",
       "(range %.1f-%.1f%%)" % (min(share), max(share)))
 print("Variance averaged: share with butterfly arbitrage:",
       ", ".join("%s %.1f%%" % (s, B[s]["ssvi_var"]["arbitrage_pct"]) for s in ALL))
+
+
+# Table 4: distillation on the validation split.
+DS = json.loads((ROOT / "results/distill/summary_val_NIFTY_BANKNIFTY.json").read_text())
+DP = json.loads((ROOT / "results/distill/summary_spline_val_NIFTY_BANKNIFTY.json").read_text())
+
+
+def distill_row(name, data, key):
+    vals = [data[s][d][key]["median"] for s in ("NIFTY", "BANKNIFTY") for d in ("interp", "wing")]
+    return name + " & " + " & ".join("%.2f" % v for v in vals) + '\\\\'
+
+
+drows = [distill_row("Blend", DS, "blend")]
+for title, data in (("One SSVI slice", DS), ("One convex price spline", DP)):
+    drows.append('\\midrule\\multicolumn{5}{l}{\\emph{' + title + '}}\\\\')
+    for name, key in (("Market quotes", "mkt"), ("Blend prices", "grid"), ("Both, 0.5", "both_0.5"),
+                      ("Both, 1", "both_1.0"), ("Both, 2", "both_2.0")):
+        drows.append(distill_row(name, data, key))
+dtex = r"""\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Distilling the blend, validation split (July to December 2025): median held-out error (\%). Blend prices: fitted only to the blend on a strike grid. Both, $L$: fitted to the market quotes and the blend, with the grid weighted $L$ times the quotes.}
+\label{tab:distill}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{NIFTY} & \multicolumn{2}{c}{BANKNIFTY}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Inside & Wings & Inside & Wings\\
+\midrule
+""" + "\n".join(drows) + "\n" + r"""\bottomrule
+\end{tabular}
+\end{table}
+"""
+(OUT / "distill.tex").write_text(dtex)
+print(dtex)
+for title, data in (("One SSVI slice", DS), ("One convex price spline", DP)):
+    print(title, "validation distillation, share failing the grid check:",
+          {s: data[s]["grid_violating_pct"] for s in ("NIFTY", "BANKNIFTY")})
