@@ -1,0 +1,177 @@
+{
+ "NIFTY": {
+  "blend": {
+   "interp": 0.448,
+   "wing": 5.119
+  },
+  "svi": {
+   "interp": 0.713,
+   "wing": 6.385
+  },
+  "svi_svi": {
+   "interp": 0.377,
+   "wing": 4.984,
+   "arbitrage_pct": 21.0
+  },
+  "hyp_hyp": {
+   "interp": 0.411,
+   "wing": 4.496,
+   "arbitrage_pct": 24.6
+  },
+  "svi_ssvi": {
+   "interp": 0.392,
+   "wing": 5.299,
+   "arbitrage_pct": 16.5
+  },
+  "ssvi3": {
+   "interp": 0.379,
+   "wing": 5.136,
+   "arbitrage_pct": 0.0
+  },
+  "ssvi_var": {
+   "interp": 1.102,
+   "wing": 10.619,
+   "arbitrage_pct": 0.0
+  }
+ },
+ "BANKNIFTY": {
+  "blend": {
+   "interp": 0.406,
+   "wing": 6.979
+  },
+  "svi": {
+   "interp": 0.517,
+   "wing": 7.174
+  },
+  "svi_svi": {
+   "interp": 0.332,
+   "wing": 6.933,
+   "arbitrage_pct": 18.2
+  },
+  "hyp_hyp": {
+   "interp": 0.37,
+   "wing": 5.507,
+   "arbitrage_pct": 19.7
+  },
+  "svi_ssvi": {
+   "interp": 0.346,
+   "wing": 6.805,
+   "arbitrage_pct": 14.5
+  },
+  "ssvi3": {
+   "interp": 0.337,
+   "wing": 7.324,
+   "arbitrage_pct": 0.0
+  },
+  "ssvi_var": {
+   "interp": 0.639,
+   "wing": 9.904,
+   "arbitrage_pct": 0.0
+  }
+ },
+ "FINNIFTY": {
+  "blend": {
+   "interp": 0.698,
+   "wing": 11.565
+  },
+  "svi": {
+   "interp": 0.816,
+   "wing": 13.556
+  },
+  "svi_svi": {
+   "interp": 0.625,
+   "wing": 12.477,
+   "arbitrage_pct": 25.4
+  },
+  "hyp_hyp": {
+   "interp": 0.649,
+   "wing": 9.831,
+   "arbitrage_pct": 18.6
+  },
+  "svi_ssvi": {
+   "interp": 0.653,
+   "wing": 12.612,
+   "arbitrage_pct": 16.9
+  },
+  "ssvi3": {
+   "interp": 0.622,
+   "wing": 11.513,
+   "arbitrage_pct": 0.0
+  },
+  "ssvi_var": {
+   "interp": 0.907,
+   "wing": 15.234,
+   "arbitrage_pct": 0.0
+  }
+ },
+ "MIDCPNIFTY": {
+  "blend": {
+   "interp": 0.485,
+   "wing": 9.575
+  },
+  "svi": {
+   "interp": 0.564,
+   "wing": 10.825
+  },
+  "svi_svi": {
+   "interp": 0.438,
+   "wing": 10.182,
+   "arbitrage_pct": 18.7
+  },
+  "hyp_hyp": {
+   "interp": 0.459,
+   "wing": 8.796,
+   "arbitrage_pct": 19.9
+  },
+  "svi_ssvi": {
+   "interp": 0.44,
+   "wing": 10.605,
+   "arbitrage_pct": 15.0
+  },
+  "ssvi3": {
+   "interp": 0.434,
+   "wing": 10.287,
+   "arbitrage_pct": 0.0
+  },
+  "ssvi_var": {
+   "interp": 0.566,
+   "wing": 11.555,
+   "arbitrage_pct": 0.0
+  }
+ },
+ "SPY": {
+  "blend": {
+   "interp": 0.402,
+   "wing": 5.696
+  },
+  "svi": {
+   "interp": 0.779,
+   "wing": 8.45
+  },
+  "svi_svi": {
+   "interp": 0.321,
+   "wing": 5.264,
+   "arbitrage_pct": 14.4
+  },
+  "hyp_hyp": {
+   "interp": 0.357,
+   "wing": 6.826,
+   "arbitrage_pct": 61.6
+  },
+  "svi_ssvi": {
+   "interp": 0.333,
+   "wing": 6.094,
+   "arbitrage_pct": 14.2
+  },
+  "ssvi3": {
+   "interp": 0.326,
+   "wing": 5.618,
+   "arbitrage_pct": 0.0
+  },
+  "ssvi_var": {
+   "interp": 0.674,
+   "wing": 11.053,
+   "arbitrage_pct": 0.0
+  }
+ }
+}
