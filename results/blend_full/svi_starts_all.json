@@ -1,0 +1,72 @@
+{
+ "NIFTY": {
+  "svi1": {
+   "interp": 0.707,
+   "wing": 6.813
+  },
+  "svi3": {
+   "interp": 0.703,
+   "wing": 6.762
+  },
+  "svi8": {
+   "interp": 0.702,
+   "wing": 6.735
+  }
+ },
+ "BANKNIFTY": {
+  "svi1": {
+   "interp": 0.514,
+   "wing": 8.049
+  },
+  "svi3": {
+   "interp": 0.514,
+   "wing": 7.964
+  },
+  "svi8": {
+   "interp": 0.514,
+   "wing": 8.004
+  }
+ },
+ "FINNIFTY": {
+  "svi1": {
+   "interp": 0.812,
+   "wing": 14.486
+  },
+  "svi3": {
+   "interp": 0.817,
+   "wing": 14.656
+  },
+  "svi8": {
+   "interp": 0.815,
+   "wing": 14.78
+  }
+ },
+ "MIDCPNIFTY": {
+  "svi1": {
+   "interp": 0.559,
+   "wing": 11.612
+  },
+  "svi3": {
+   "interp": 0.559,
+   "wing": 11.65
+  },
+  "svi8": {
+   "interp": 0.556,
+   "wing": 11.869
+  }
+ },
+ "SPY": {
+  "svi1": {
+   "interp": 0.714,
+   "wing": 9.732
+  },
+  "svi3": {
+   "interp": 0.711,
+   "wing": 9.81
+  },
+  "svi8": {
+   "interp": 0.707,
+   "wing": 9.846
+  }
+ }
+}
