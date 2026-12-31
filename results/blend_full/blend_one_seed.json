@@ -1,0 +1,27 @@
+{
+ "NIFTY": {
+  "ms": 4.6,
+  "interp": 0.582,
+  "wing": 8.035
+ },
+ "BANKNIFTY": {
+  "ms": 5.5,
+  "interp": 0.452,
+  "wing": 8.199
+ },
+ "FINNIFTY": {
+  "ms": 5.3,
+  "interp": 0.704,
+  "wing": 12.483
+ },
+ "MIDCPNIFTY": {
+  "ms": 5.5,
+  "interp": 0.491,
+  "wing": 10.507
+ },
+ "SPY": {
+  "ms": 5.6,
+  "interp": 0.412,
+  "wing": 5.703
+ }
+}
