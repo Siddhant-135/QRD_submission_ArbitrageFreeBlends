@@ -73,14 +73,12 @@ drows = []
 for side, title in (("interp", "Inside the quotes"), ("wing", "Wings")):
     drows.append(r"\midrule\multicolumn{6}{l}{\emph{" + title + r"}}\\")
     drows.append(distill_row("Blend", side, "blend", DS))
-    for name, data in (("One SSVI slice", DS), ("One convex price spline", DP)):
-        drows.append(r"\midrule\multicolumn{6}{l}{\emph{" + name + r"}}\\")
-        for rn, key in (("Market quotes", "mkt"), ("Blend prices", "grid"), ("Both, 0.5", "both_0.5"),
-                        ("Both, 1", "both_1.0"), ("Both, 2", "both_2.0")):
-            drows.append(distill_row(rn, side, key, data))
+    for name, data, key in (("SSVI, market quotes", DS, "mkt"), ("SSVI, distilled", DS, "grid"),
+                            ("Spline, market quotes", DP, "mkt"), ("Spline, distilled", DP, "grid")):
+        drows.append(distill_row(name, side, key, data))
 dtex = r"""\begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Distilling the blend: median held-out error (\%), on the validation split (July to December 2025) for the Indian indices and on SPY in 2022. Blend prices: fitted only to the blend on a strike grid. Both, $L$: fitted to the market quotes and the blend, with the grid weighted $L$ times the quotes.}
+\caption{Distilling the blend: median held-out error (\%), on the validation split (July to December 2025) for the Indian indices and on SPY in 2022. Distilled: fitted only to the blend on a strike grid.}
 \label{tab:distill}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr}
 \toprule
