@@ -53,6 +53,7 @@ On macOS `torch` or `scipy` may need Homebrew libraries on `DYLD_FALLBACK_LIBRAR
 python tools/make_tables.py         # the other tables, into out/tables and out/figures
 python tools/make_table2_fig1.py    # Table 2 (main_ssvi.tex) and Figure 1 (relative.pdf)
 python tools/make_ablation.py       # Tables 3 and 4, the ablation and distillation
+python tools/make_smile_fig.py      # the one-smile figure (needs the NIFTY slices in data/)
 ```
 
 ## Rerun from raw data
@@ -156,6 +157,7 @@ src/smilekan/                    shared library: data loading, finance, fitters,
 tools/
   make_tables.py                 the other paper tables and the ratio figure
   make_table2_fig1.py            Table 2 and Figure 1
+  make_smile_fig.py              one smile where unrepaired SVI has a negative density
   make_ablation.py               Table 3, the ablation, and Table 4, distillation
 results/
   combine/                       blend + spline holdout results per underlying
