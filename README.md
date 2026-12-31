@@ -38,7 +38,7 @@ calibrated to be arbitrage-free.
 - Next day (2026, four Indian indices): the blend has lower median error than SVI in all four markets, and its
   day-to-day curve movement stays within 3% of SVI's.
 
-`python tools/make_table2_fig1.py` rebuilds this table (Table 2 of the paper) and Figure 1 from `results/`.
+`python tools/make_table2_fig1.py` rebuilds this table (Table 1 of the paper) and a ratio figure from `results/`.
 
 ## Setup
 
@@ -50,10 +50,10 @@ On macOS `torch` or `scipy` may need Homebrew libraries on `DYLD_FALLBACK_LIBRAR
 ## Rebuild the paper's tables from the stored results
 
 ```bash
-python tools/make_tables.py         # the other tables, into out/tables and out/figures
-python tools/make_table2_fig1.py    # Table 2 (main_ssvi.tex) and Figure 1 (relative.pdf)
-python tools/make_ablation.py       # Tables 3 and 4, the ablation and distillation
-python tools/make_smile_fig.py      # the one-smile figure (needs the NIFTY slices in data/)
+python tools/make_tables.py         # Table 2 (next day) and other tables, into out/tables and out/figures
+python tools/make_table2_fig1.py    # Table 1 (main_ssvi.tex) and a ratio figure (relative.pdf)
+python tools/make_ablation.py       # Table 3 (ablation) and the distillation results
+python tools/make_smile_fig.py      # Figure 1, one smile (needs the NIFTY slices in data/)
 ```
 
 ## Rerun from raw data
@@ -95,7 +95,7 @@ python scripts/experiments/other_blends.py
 python tools/make_ablation.py
 ```
 
-The distillation (Table 4) fits the blend's prices with one SSVI slice and, separately, one convex price spline,
+The distillation (the SSVI row of Table 3 in the paper) fits the blend's prices with one SSVI slice and, separately, one convex price spline,
 on the 2026 test smiles for the four Indian indices, and on SPY in 2022.
 Run the SSVI script first:
 
@@ -119,7 +119,7 @@ python scripts/experiments/us_stocks.py STOCKS_DIR --dump stocks.pkl
 python scripts/experiments/ablation_baselines.py stocks.pkl
 ```
 
-Then rebuild Table 2 and Figure 1 with `python tools/make_table2_fig1.py`.
+Then rebuild Table 1 with `python tools/make_table2_fig1.py`.
 
 The keys `mix` and `comb` in the result files mean the blend and blend + spline.
 
@@ -155,10 +155,10 @@ scripts/
     diagnose_distill.py          per-strike errors of the distilled SSVI slice
 src/smilekan/                    shared library: data loading, finance, fitters, baselines, evaluation
 tools/
-  make_tables.py                 the other paper tables and the ratio figure
-  make_table2_fig1.py            Table 2 and Figure 1
-  make_smile_fig.py              one smile where unrepaired SVI has a negative density
-  make_ablation.py               Table 3, the ablation, and Table 4, distillation
+  make_tables.py                 Table 2 (next day), other tables and a ratio figure
+  make_table2_fig1.py            Table 1 and a ratio figure
+  make_smile_fig.py              Figure 1: one smile where unrepaired SVI has a negative density
+  make_ablation.py               Table 3, the ablation, and the distillation results
 results/
   combine/                       blend + spline holdout results per underlying
   distill/                       distillation results: 2026 test smiles, SPY 2022, and the earlier validation split
@@ -180,5 +180,5 @@ results/
 US single stocks against the spline and arbitrage-free SVI: `python scripts/experiments/us_stocks_table.py STOCKS.pkl`,
 where `STOCKS.pkl` comes from `us_stocks.py DIR --dump STOCKS.pkl`. Stored output: `results/blend_full/us_stocks_table.json`.
 
-Leakage check (repair on fit quotes only, scored on raw held-out quotes, four Indian indices):
+Leakage check, Table 4 (repair on fit quotes only, scored on raw held-out quotes, four Indian indices):
 `python scripts/experiments/leak_free.py`. Stored output: `results/blend_full/leak_free.json`.
