@@ -176,3 +176,6 @@ results/
 
 - Preesha Agrawal, Department of Computer Science, IIT Delhi
 - Siddhant Agrawal, Department of Computer Science, IIT Delhi
+
+US single stocks against the spline and arbitrage-free SVI: `python scripts/experiments/us_stocks_table.py STOCKS.pkl`,
+where `STOCKS.pkl` comes from `us_stocks.py DIR --dump STOCKS.pkl`. Stored output: `results/blend_full/us_stocks_table.json`.

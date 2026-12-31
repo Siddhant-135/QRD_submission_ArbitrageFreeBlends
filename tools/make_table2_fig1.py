@@ -25,8 +25,10 @@ def spline(sym, j):
 
 
 def cells(vals):
-    best = min(round(v, 2) for v in vals)
-    return " & ".join((r"\textbf{%.2f}" if round(v, 2) == best else "%.2f") % v for v in vals)
+    """Bold the lowest among the guaranteed models (the last five columns)."""
+    best = min(round(v, 2) for v in vals[-5:])
+    free = len(vals) - 5
+    return " & ".join((r"\textbf{%.2f}" if j >= free and round(v, 2) == best else "%.2f") % v for j, v in enumerate(vals))
 
 
 rows, med = [], {}

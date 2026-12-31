@@ -1,0 +1,56 @@
+{
+ "AAPL": {
+  "smiles": 213,
+  "interp": {
+   "spline": 0.387,
+   "svi_af": 0.479,
+   "svi": 0.408,
+   "blend": 0.287,
+   "lite": 0.287
+  },
+  "wing": {
+   "spline": 5.06,
+   "svi_af": 5.978,
+   "svi": 5.809,
+   "blend": 4.411,
+   "lite": 4.255
+  },
+  "failed": 0
+ },
+ "NVDA": {
+  "smiles": 283,
+  "interp": {
+   "spline": 0.321,
+   "svi_af": 0.355,
+   "svi": 0.355,
+   "blend": 0.262,
+   "lite": 0.264
+  },
+  "wing": {
+   "spline": 3.469,
+   "svi_af": 3.424,
+   "svi": 3.465,
+   "blend": 2.881,
+   "lite": 2.826
+  },
+  "failed": 0
+ },
+ "TSLA": {
+  "smiles": 526,
+  "interp": {
+   "spline": 0.32,
+   "svi_af": 0.3,
+   "svi": 0.297,
+   "blend": 0.226,
+   "lite": 0.229
+  },
+  "wing": {
+   "spline": 9.742,
+   "svi_af": 6.966,
+   "svi": 6.97,
+   "blend": 6.469,
+   "lite": 6.428
+  },
+  "failed": 0
+ }
+}
