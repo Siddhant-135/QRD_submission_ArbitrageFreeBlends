@@ -1,6 +1,6 @@
 """Download NSE F&O bhavcopy and keep NIFTY/BANKNIFTY futures and options.
 
-Usage: python scripts/download_nse.py --start 2022-01-01 --end 2026-12-24
+Usage: python scripts/main/download_option_data.py --start 2022-01-01 --end 2026-12-24
 Raw zips are cached in data/raw (not in git); output is one parquet per year in data/processed/bhav.
 Handles the legacy format and UDiFF (from 8 Jul 2024).
 """
